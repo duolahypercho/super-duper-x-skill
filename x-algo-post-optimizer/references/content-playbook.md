@@ -14,6 +14,23 @@ Rate 0-100 with this rubric:
 - 10 media fit: image/video/article format creates actual behavior, not decoration.
 - 10 negative-risk control: low bait, low vagueness, low trust risk, low annoyance, low "not interested" risk.
 
+## Impression Estimate
+
+Do not map score directly to views. Use score for content quality, then adjust with `calibration-notes.md`.
+
+Estimate these separately:
+
+- **Quality score:** how useful/trustworthy/satisfying the post is.
+- **Routing score:** how quickly X can infer who should see it.
+- **Multiplier:** authority, controversy, market number, identity split, proof, artifact handoff.
+- **Penalty:** hype, weak proof, unethical adjacency, too-easy money, unclear source, overclaiming.
+
+Common miss:
+
+- A 60/100 post with Anthropic as the source can do 1M+.
+- A 60/100 post with a controversial funded founder can do 12K if the claim feels like hype.
+- A 70/100 utility post can do 1K if the source does not create urgency.
+
 ## Enhancement Function Map
 
 Use these editing functions as a repeatable workflow.
@@ -117,6 +134,21 @@ Edits:
 Algorithm link:
 
 - Negative surfaces include `not_interested_score`, `block_author_score`, `mute_author_score`, `report_score`, and `not_dwelled_score`.
+
+### estimate_multipliers(content)
+
+Goal: prevent false confidence when predicting impressions.
+
+Edits:
+
+- Classify authority as high-trust, medium, or fragile.
+- Mark controversy as helpful debate or harmful skepticism.
+- Penalize "only using AI," "million-dollar app," "experience does not matter," and similar claims unless the proof is very strong.
+- Reward official-source handoffs, famous-authority market theses, big market numbers, and identity splits.
+
+Algorithm link:
+
+- These are not direct code functions. They are practical proxies for routing, quote/repost probability, dwell, and negative feedback risk.
 
 ## Recommended Output
 

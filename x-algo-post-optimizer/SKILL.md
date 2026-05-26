@@ -24,6 +24,7 @@ Before making algorithm claims, verify the checkout exists and cite the relevant
 
 Read `references/algorithm-signals.md` for the source-backed signal map.
 Read `references/content-playbook.md` for the edit playbook.
+Read `references/calibration-notes.md` before estimating impressions or comparing posts to prior outcomes.
 
 ## Workflow
 
@@ -33,6 +34,9 @@ Read `references/content-playbook.md` for the edit playbook.
 4. Separate source-backed facts from content strategy inference.
 5. Audit the content against:
    - routing clarity
+   - authority quality
+   - controversy routing
+   - proof and trust risk
    - predicted positive actions
    - predicted negative actions
    - media eligibility and usefulness
@@ -56,6 +60,13 @@ python C:\Code\x-algo-post-skill\x-algo-post-optimizer\scripts\audit_post.py --f
 ```
 
 The script is heuristic. Use it to catch obvious gaps, then apply judgment and source-backed reasoning.
+
+For impression estimates, never use the raw script score alone. Apply the calibration notes:
+
+- High-trust authority source handoff can massively outperform a modest raw score.
+- Big binary market theses can travel through agreement and disagreement.
+- Funding/AI-builder posts can underperform when the promise feels hypey, ethically messy, or too easy.
+- Utility posts can get good saves but weak reach if the authority/source is not strong enough.
 
 ## Guardrails
 

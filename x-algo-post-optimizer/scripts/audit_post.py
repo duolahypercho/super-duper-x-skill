@@ -28,6 +28,63 @@ AUDIENCE_TERMS = {
     "recruiter",
 }
 
+HIGH_TRUST_AUTHORITIES = {
+    "anthropic",
+    "openai",
+    "airbnb",
+    "eric schmidt",
+    "mark cuban",
+}
+
+MEDIUM_AUTHORITIES = {
+    "a16z",
+    "andreessen",
+    "roy lee",
+    "cluely",
+    "gary vee",
+}
+
+CONTROVERSY_TERMS = {
+    "dead",
+    "right",
+    "wrong",
+    "doesn't matter",
+    "does not matter",
+    "belongs to",
+    "not the coders",
+    "not coders",
+    "cooked",
+    "nuked",
+}
+
+MARKET_TERMS = {
+    "million",
+    "billion",
+    "companies",
+    "ceo",
+    "raised",
+    "funding",
+    "series a",
+}
+
+HYPE_PENALTY_TERMS = {
+    "million-dollar",
+    "only using ai",
+    "never written a single line",
+    "doesn't matter anymore",
+    "does not matter anymore",
+    "most valuable",
+    "entirely with ai",
+}
+
+FRAGILE_TRUST_TERMS = {
+    "cluely",
+    "cheat",
+    "undetectable",
+    "rage bait",
+    "rage-bait",
+}
+
 SAVE_TERMS = {
     "checklist",
     "template",
@@ -55,6 +112,10 @@ def has_any(text: str, terms: set[str]) -> bool:
     lower = text.lower()
     return any(term in lower for term in terms)
 
+def count_any(text: str, terms: set[str]) -> int:
+    lower = text.lower()
+    return sum(1 for term in terms if term in lower)
+
 
 def audit(text: str) -> dict[str, object]:
     words = re.findall(r"\b[\w'-]+\b", text)
@@ -62,6 +123,8 @@ def audit(text: str) -> dict[str, object]:
     first_lines = " ".join(lines[:5]).lower()
 
     score = 45
+    routing_multiplier = 1.0
+    trust_penalty = 0
     findings: list[str] = []
     improvements: list[str] = []
 
@@ -105,12 +168,54 @@ def audit(text: str) -> dict[str, object]:
         score -= 12
         improvements.append("Remove hypey certainty; it can increase negative feedback risk.")
 
+    high_authority_count = count_any(text, HIGH_TRUST_AUTHORITIES)
+    medium_authority_count = count_any(text, MEDIUM_AUTHORITIES)
+    controversy_count = count_any(text, CONTROVERSY_TERMS)
+    market_count = count_any(text, MARKET_TERMS)
+    hype_count = count_any(text, HYPE_PENALTY_TERMS)
+    fragile_count = count_any(text, FRAGILE_TRUST_TERMS)
+
+    if high_authority_count:
+        routing_multiplier += 0.45
+        score += 8
+        findings.append("Multiplier: high-trust authority/source is present.")
+    elif medium_authority_count:
+        routing_multiplier += 0.05
+        findings.append("Multiplier: medium authority is present; needs stronger proof/mechanism.")
+
+    if controversy_count:
+        routing_multiplier += min(0.35, controversy_count * 0.12)
+        findings.append("Multiplier: controversy/identity language may increase routing and quote probability.")
+
+    if market_count:
+        routing_multiplier += min(0.25, market_count * 0.08)
+        findings.append("Multiplier: market/status language is present.")
+
+    if hype_count:
+        trust_penalty += min(25, hype_count * 8)
+        score -= min(18, hype_count * 6)
+        improvements.append("Reduce too-easy AI/money claims or add proof; these can cap satisfaction despite strong routing.")
+
+    if fragile_count:
+        trust_penalty += min(25, fragile_count * 10)
+        score -= min(15, fragile_count * 5)
+        improvements.append("Fragile trust source detected; lead with mechanism/proof instead of broad promise.")
+
+    if medium_authority_count and not high_authority_count and controversy_count == 0 and market_count == 0:
+        trust_penalty += 15
+        improvements.append("Medium-authority utility handoff detected; do not project high reach unless the source has proven demand.")
+
     if len(words) > 1800:
         score -= 8
         improvements.append("This is long. Move full prompts/details to a repo, appendix, or reply to reduce drop-off.")
 
+    adjusted_signal = clamp(round(score * routing_multiplier - trust_penalty))
+
     return {
         "score": clamp(score),
+        "adjusted_signal": adjusted_signal,
+        "routing_multiplier": round(routing_multiplier, 2),
+        "trust_penalty": trust_penalty,
         "word_count": len(words),
         "line_count": len(lines),
         "findings": findings,
@@ -129,6 +234,9 @@ def main() -> int:
     result = audit(text)
 
     print(f"Score: {result['score']}/100")
+    print(f"Adjusted signal: {result['adjusted_signal']}/100")
+    print(f"Routing multiplier: {result['routing_multiplier']}x")
+    print(f"Trust penalty: {result['trust_penalty']}")
     print(f"Words: {result['word_count']}")
     print(f"Non-empty lines: {result['line_count']}")
     print()
