@@ -24,6 +24,9 @@ Estimate these separately:
 - **Routing score:** how quickly X can infer who should see it.
 - **Multiplier:** authority, controversy, market number, identity split, proof, artifact handoff.
 - **Penalty:** hype, weak proof, unethical adjacency, too-easy money, unclear source, overclaiming.
+- **Human action motive:** why someone would repost, like, comment, bookmark, click, profile-click, follow, or give negative feedback.
+
+Do not predict high reach unless at least two high-value actions have strong human reasons.
 
 Common miss:
 
@@ -31,6 +34,44 @@ Common miss:
 - A 60/100 post with a controversial funded founder can do 12K if the claim feels like hype.
 - A 70/100 utility post can do 1K if the source does not create urgency.
 - A saveable "X algo" checklist can do only 10K-20K if it sounds like generic creator-growth advice without screenshots or source-backed proof.
+
+## Human Engagement Motives
+
+Use this before estimating impressions. The open-source ranking surfaces are predictions of human behavior. The practical question is: what would make a real person do the thing?
+
+| Action | Human motive | Strong reasons | Weak reasons |
+| --- | --- | --- | --- |
+| Like/favorite | Agreement, approval, identity, low-friction appreciation | "This says what I believe"; useful insight; clean punchline; credible source | Generic tip; vague inspiration; obvious claim |
+| Repost | Identity signaling, helping followers, borrowing authority, public endorsement | High-status source; sharp thesis; useful checklist; "my audience needs this"; debate worth joining | Mild utility; source nobody knows; claim too embarrassing to endorse |
+| Quote | Argument, status commentary, adding context, dunking, proof reaction | Binary claim; famous authority; controversial market thesis; strong screenshot | Generic list; no fresh angle; claim feels fake |
+| Reply/comment | Personal stake, disagreement, examples, questions, correction | Clear debatable claim; asks for a specific input; obvious missing edge case | "Thoughts?"; too broad; no room to add |
+| Bookmark | Future utility, implementation, source saving, checklist/reference | Step-by-step process; prompt; repo; video/course; numbers to revisit | Interesting but not reusable; too vague |
+| Click/article open | Need full workflow, source verification, curiosity gap | Article promises missing steps; source/video is credible; post creates enough demand first | "Read below" without reason; homework-like source |
+| Profile click/follow | Author seems like repeat source of edge | Proprietary artifact, repeated proof, source curation, strong taste | One-off borrowed source; generic guru voice |
+| Negative feedback | Annoyance, distrust, spam, moral rejection, low relevance | Fake certainty, scammy money, unsupported algo claims, engagement bait, audience insult | Slight disagreement with useful post |
+
+### Action Strength
+
+Classify each action:
+
+- **Strong:** many target readers have an obvious reason to do it.
+- **Medium:** some target readers may do it, but the motive depends on proof/media/timing.
+- **Weak:** the post asks for the action but does not create a real reason.
+
+High reach usually needs one of these bundles:
+
+- strong repost + strong quote/reply
+- strong bookmark + strong profile/click
+- strong authority + strong save
+- strong controversy + low enough negative feedback
+
+Weak reach usually happens when:
+
+- only bookmarks are strong but repost identity is weak
+- the post is useful but embarrassing to share
+- the claim is interesting but not credible enough to endorse
+- the audience has seen the format too many times
+- the post creates comments from skeptics but not enough positive satisfaction
 
 ## Enhancement Function Map
 
@@ -79,6 +120,12 @@ Algorithm link:
 
 - `share_score`, `share_via_dm_score`, `share_via_copy_link_score`, repost, quote, and favorite are scoring surfaces.
 
+Human motive:
+
+- Bookmark happens when the reader expects future use.
+- Repost happens when the reader wants followers to associate them with the idea.
+- Share via DM happens when the reader knows a specific person who needs it.
+
 ### increase_reply(content)
 
 Goal: invite useful conversation without engagement bait.
@@ -93,6 +140,11 @@ Algorithm link:
 
 - `reply_score` is a scoring surface, but negative feedback can offset low-quality bait.
 
+Human motive:
+
+- Strong replies come from correction, personal example, disagreement, or a specific question.
+- Vague engagement bait can get ignored or create negative feedback.
+
 ### increase_profile_follow(content)
 
 Goal: make the author look like a source of repeat value.
@@ -106,6 +158,10 @@ Edits:
 Algorithm link:
 
 - `profile_click_score` and `follow_author_score` are scoring surfaces.
+
+Human motive:
+
+- People follow when the post proves the author can repeatedly find or build useful edge, not just repeat a template.
 
 ### use_media(content)
 
@@ -135,6 +191,27 @@ Edits:
 Algorithm link:
 
 - Negative surfaces include `not_interested_score`, `block_author_score`, `mute_author_score`, `report_score`, and `not_dwelled_score`.
+
+Human motive:
+
+- People hit negative signals when the post wastes attention, feels fake, attacks them, or routes into the wrong audience.
+
+### predict_human_actions(content)
+
+Goal: make impression estimates explain the behavior they rely on.
+
+Process:
+
+1. List the target reader.
+2. Rate like, repost, quote, reply, bookmark, click/profile/follow, and negative feedback as strong/medium/weak.
+3. Give one plain-English reason for each rating.
+4. If repost and quote are weak, cap broad-reach estimates unless authority is extremely high.
+5. If bookmark is strong but repost is weak, expect useful-but-capped reach.
+6. If negative feedback is strong, do not treat controversy as automatically good.
+
+Algorithm link:
+
+- This maps human motives to the public scoring surfaces in `RankingScorer::compute_weighted_score`: favorite, reply, retweet, quote, click, profile click, share, dwell, follow author, and negative actions.
 
 ### estimate_multipliers(content)
 
@@ -176,11 +253,19 @@ Score: NN/100
 Virality: low/medium/high with reasoning
 
 Likely engagement:
-- Saves:
-- Replies:
+- Likes:
 - Reposts:
-- Click/profile:
+- Quotes:
+- Replies:
+- Bookmarks:
+- Click/profile/follow:
 - Negative risk:
+
+Why humans act:
+- Like:
+- Repost:
+- Comment:
+- Bookmark:
 
 Source-backed issues:
 1. ...

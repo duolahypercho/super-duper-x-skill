@@ -175,12 +175,14 @@ def audit(text: str) -> dict[str, object]:
     words = re.findall(r"\b[\w'-]+\b", text)
     lines = [line.strip() for line in text.splitlines() if line.strip()]
     first_lines = " ".join(lines[:5]).lower()
+    lower = text.lower()
 
     score = 45
     routing_multiplier = 1.0
     trust_penalty = 0
     findings: list[str] = []
     improvements: list[str] = []
+    action_motives: dict[str, str] = {}
 
     if has_any(first_lines, AUDIENCE_TERMS):
         score += 10
@@ -288,6 +290,37 @@ def audit(text: str) -> dict[str, object]:
         score -= 8
         improvements.append("This is long. Move full prompts/details to a repo, appendix, or reply to reduce drop-off.")
 
+    if high_authority_count or "right:" in lower or "dead" in lower:
+        action_motives["repost"] = "strong: identity/status signal or debate hook gives readers a reason to show followers."
+    elif has_any(text, SAVE_TERMS) and hard_proof_count:
+        action_motives["repost"] = "medium: useful artifact may be worth sharing if proof/source is visible."
+    elif has_any(text, SAVE_TERMS):
+        action_motives["repost"] = "weak: saveable for self, but not enough social reason to endorse publicly."
+    else:
+        action_motives["repost"] = "weak: no clear identity, utility, or authority reason to share."
+
+    if "?" in text or controversy_count:
+        action_motives["comment"] = "medium: disagreement/correction path exists."
+    else:
+        action_motives["comment"] = "weak: no specific question or debate surface."
+
+    if has_any(text, SAVE_TERMS) or len(words) >= 250:
+        action_motives["bookmark"] = "strong: checklist/longform utility gives future-use reason."
+    else:
+        action_motives["bookmark"] = "weak: not enough reusable detail."
+
+    if high_authority_count or "i built" in lower or "source" in lower or "article" in lower:
+        action_motives["click_profile_follow"] = "medium: source/artifact handoff may create profile or article clicks."
+    else:
+        action_motives["click_profile_follow"] = "weak: author has not proven repeat edge in the post."
+
+    if trust_penalty >= 30:
+        action_motives["negative"] = "strong: trust/hype/unsupported-claim risk can cap distribution."
+    elif trust_penalty > 0:
+        action_motives["negative"] = "medium: some skepticism or relevance risk."
+    else:
+        action_motives["negative"] = "weak: no major mechanical negative-risk flags."
+
     adjusted_signal = clamp(round(score * routing_multiplier - trust_penalty))
 
     return {
@@ -299,6 +332,7 @@ def audit(text: str) -> dict[str, object]:
         "line_count": len(lines),
         "findings": findings,
         "improvements": improvements,
+        "action_motives": action_motives,
     }
 
 
@@ -326,6 +360,10 @@ def main() -> int:
     print("Improvements:")
     for item in result["improvements"] or ["No obvious mechanical gaps detected. Apply source-backed judgment next."]:
         print(f"- {item}")
+    print()
+    print("Human action motives:")
+    for action, reason in result["action_motives"].items():
+        print(f"- {action}: {reason}")
     return 0
 
 

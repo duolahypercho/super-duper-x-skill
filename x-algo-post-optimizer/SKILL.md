@@ -37,6 +37,7 @@ Read `references/calibration-notes.md` before estimating impressions or comparin
    - authority quality
    - controversy routing
    - proof and trust risk
+   - human engagement motives
    - predicted positive actions
    - predicted negative actions
    - media eligibility and usefulness
@@ -47,6 +48,7 @@ Read `references/calibration-notes.md` before estimating impressions or comparin
 7. Return a concise rating and edits. For longer work, include:
    - `Score`
    - `Likely engagement`
+   - `Why humans act`
    - `Algorithm-backed issues`
    - `Rewrite`
    - `Why this should perform better`
@@ -68,6 +70,8 @@ For impression estimates, never use the raw script score alone. Apply the calibr
 - Funding/AI-builder posts can underperform when the promise feels hypey, ethically messy, or too easy.
 - Utility posts can get good saves but weak reach if the authority/source is not strong enough.
 
+Also require a human motive check. If you cannot explain why someone would repost, like, comment, bookmark, click, or follow, do not predict large reach.
+
 ## Guardrails
 
 - Do not invent exact point values or claim a fixed boost for a format.
@@ -82,5 +86,6 @@ For X content, optimize for routing times satisfaction:
 
 - Routing: the post makes it easy to infer who should see it.
 - Satisfaction: those viewers are likely to perform valuable positive actions and unlikely to perform negative actions.
+- Human motive: the viewer has a personal reason to take the action, such as identity signaling, saving future utility, arguing, helping followers, validating a belief, or following the author for more.
 
 The public source supports this framing because ranking combines predicted action scores, negative feedback scores, normalization, author diversity, out-of-network adjustment, and optional value-model reranking.
