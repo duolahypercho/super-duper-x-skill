@@ -11,6 +11,7 @@ Use these notes when estimating impressions. They are local empirical calibratio
 | Mark Cuban "Software is dead" thesis | 2M impressions | Famous authority + binary market claim + huge market number + identity split created massive routing and debate. |
 | Anthropic Claude prompting workshop | 1.5M views | High-trust official authority + free compressed source + hidden skill gap + artifact handoff is a top pattern. |
 | Roy Lee/Cluely $15M AI app post | 12K views | Funding + AI promise underperformed because trust/controversy/hype risk reduced broad positive satisfaction. |
+| "X algo observations" checklist | 13.6K views | Saveable structure was not enough. Meta-algorithm claims without hard proof routed into skepticism and saturated creator-growth advice. |
 
 ## Multipliers
 
@@ -54,6 +55,30 @@ Before predicting high reach, ask:
 - Does the post include a real artifact, source, screenshot, clip, or article?
 - Does the promise sound useful instead of desperate?
 - Would skeptics quote it in a way that helps or hurts?
+
+### Meta-Algorithm Advice Penalty
+
+Posts about "the new X algo" need a higher proof bar than normal advice.
+
+Penalize when the post says:
+
+- "X algos"
+- "new X algorithms"
+- "what's dead / what wins"
+- "mass-printing impressions"
+- "outperform every time"
+- "every post needs..."
+
+unless it includes hard proof:
+
+- screenshots
+- a dataset/spreadsheet
+- public source-code references
+- before/after examples
+- tracked account table
+- a specific case study with numbers
+
+The open-source repo supports strategy through predicted action surfaces, not exact posting laws. A claim like "text + image combos outperform either alone every time" is a content observation, not an algorithm fact.
 
 ## Estimation Rules
 
@@ -106,6 +131,13 @@ Funding/viral-founder AI promise:
 - Base: 5K-50K
 - Ceiling: 500K+ only if the hook is about a credible mechanism, not just "you can build a million-dollar app with AI."
 - Penalize hard for: too-easy money claims, weak proof, controversial founder trust risk, vague "watch today" CTA.
+
+Creator-growth/meta-algo checklist:
+
+- Base: 5K-40K
+- Ceiling: 100K+ only with screenshots, data table, or a novel personal case study.
+- Penalize hard for: "new algo" framing, absolute posting rules, generic dead/wins lists, and audience-insult closers.
+- Prefer framing as: "I tracked 100 creators. Here are 7 patterns I would test next week." not "X ALGOS: what is dead."
 
 ## Revision Rule
 

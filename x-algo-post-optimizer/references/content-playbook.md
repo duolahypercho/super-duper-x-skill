@@ -30,6 +30,7 @@ Common miss:
 - A 60/100 post with Anthropic as the source can do 1M+.
 - A 60/100 post with a controversial funded founder can do 12K if the claim feels like hype.
 - A 70/100 utility post can do 1K if the source does not create urgency.
+- A saveable "X algo" checklist can do only 10K-20K if it sounds like generic creator-growth advice without screenshots or source-backed proof.
 
 ## Enhancement Function Map
 
@@ -145,10 +146,26 @@ Edits:
 - Mark controversy as helpful debate or harmful skepticism.
 - Penalize "only using AI," "million-dollar app," "experience does not matter," and similar claims unless the proof is very strong.
 - Reward official-source handoffs, famous-authority market theses, big market numbers, and identity splits.
+- Penalize "new X algo" claims unless the post includes hard proof such as screenshots, a tracked account table, or actual source references.
 
 Algorithm link:
 
 - These are not direct code functions. They are practical proxies for routing, quote/repost probability, dwell, and negative feedback risk.
+
+### ground_algorithm_claims(content)
+
+Goal: keep X-algorithm posts credible.
+
+Edits:
+
+- Replace "X ALGOS" with "X growth notes" unless citing source or data.
+- Replace absolute rules with tested observations.
+- Tie advice back to behavior surfaces: dwell, replies, reposts, profile clicks, photo expand, video quality views, and low negative feedback.
+- Add proof before claiming a format is dead.
+
+Algorithm link:
+
+- The public source shows predicted action scores and negative feedback surfaces. It does not prove exact public advice like "2 posts/day max" or "text + image always wins."
 
 ## Recommended Output
 

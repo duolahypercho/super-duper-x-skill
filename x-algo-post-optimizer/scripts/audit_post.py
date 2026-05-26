@@ -85,6 +85,60 @@ FRAGILE_TRUST_TERMS = {
     "rage-bait",
 }
 
+ALGO_CLAIM_TERMS = {
+    "x algos",
+    "x algorithm",
+    "x algorithms",
+    "new x algorithms",
+    "algo",
+    "algos",
+    "algorithm",
+    "algorithms",
+}
+
+HARD_PROOF_TERMS = {
+    "screenshot",
+    "screenshots",
+    "csv",
+    "spreadsheet",
+    "dataset",
+    "data",
+    "chart",
+    "source file",
+    "github",
+    "repo",
+    "code",
+    "official",
+}
+
+ABSOLUTE_ALGO_TERMS = {
+    "outperform either alone every time",
+    "mass-printing impressions",
+    "mass-reach",
+    "volume is killing reach",
+    "no reach",
+    "every post needs",
+    "what's dead",
+    "what just won",
+}
+
+SATURATED_META_TERMS = {
+    "what's dead",
+    "what wins",
+    "what just won",
+    "formats that are",
+    "tone that wins",
+    "the play starting today",
+    "stop chasing formats",
+}
+
+INSULT_TERMS = {
+    "most of you couldn't",
+    "most of you could not",
+    "you couldn't do that",
+    "you could not do that",
+}
+
 SAVE_TERMS = {
     "checklist",
     "template",
@@ -174,6 +228,11 @@ def audit(text: str) -> dict[str, object]:
     market_count = count_any(text, MARKET_TERMS)
     hype_count = count_any(text, HYPE_PENALTY_TERMS)
     fragile_count = count_any(text, FRAGILE_TRUST_TERMS)
+    algo_claim_count = count_any(text, ALGO_CLAIM_TERMS)
+    hard_proof_count = count_any(text, HARD_PROOF_TERMS)
+    absolute_algo_count = count_any(text, ABSOLUTE_ALGO_TERMS)
+    saturated_meta_count = count_any(text, SATURATED_META_TERMS)
+    insult_count = count_any(text, INSULT_TERMS)
 
     if high_authority_count:
         routing_multiplier += 0.45
@@ -200,6 +259,26 @@ def audit(text: str) -> dict[str, object]:
         trust_penalty += min(25, fragile_count * 10)
         score -= min(15, fragile_count * 5)
         improvements.append("Fragile trust source detected; lead with mechanism/proof instead of broad promise.")
+
+    if algo_claim_count and hard_proof_count == 0:
+        trust_penalty += 30
+        score -= 20
+        improvements.append("Algorithm-change claim without hard proof detected; frame as observation or show data/screenshots.")
+
+    if absolute_algo_count:
+        trust_penalty += min(16, absolute_algo_count * 5)
+        score -= min(12, absolute_algo_count * 4)
+        improvements.append("Soften absolute algorithm rules; the public source supports predicted behavior surfaces, not exact public posting rules.")
+
+    if saturated_meta_count >= 4:
+        trust_penalty += 10
+        score -= 6
+        improvements.append("Saturated creator-growth checklist pattern detected; add proprietary proof or a sharper personal case study.")
+
+    if insult_count:
+        trust_penalty += 6
+        score -= 4
+        improvements.append("Remove audience-insult closer; it can raise negative feedback without adding useful controversy.")
 
     if medium_authority_count and not high_authority_count and controversy_count == 0 and market_count == 0:
         trust_penalty += 15
