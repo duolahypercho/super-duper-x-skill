@@ -1,0 +1,3 @@
+display_name: X Algo Post Optimizer
+short_description: Improve posts using public X algo signals.
+default_prompt: Use $x-algo-post-optimizer to audit this post or article against public X algorithm signals, then rewrite it with source-backed engagement improvements.
