@@ -139,6 +139,26 @@ INSULT_TERMS = {
     "you could not do that",
 }
 
+CATEGORY_HOOK_TERMS = {
+    "x algos:",
+    "algos:",
+    "what's dead and what wins",
+    "what wins for bangers",
+    "formats that are mass-printing",
+}
+
+BROKEN_BELIEF_TERMS = {
+    "not the",
+    "is not",
+    "isn't",
+    "dead because",
+    "killing",
+    "wrong",
+    "the biggest surprise",
+    "the real",
+    "proof is",
+}
+
 SAVE_TERMS = {
     "checklist",
     "template",
@@ -175,6 +195,7 @@ def audit(text: str) -> dict[str, object]:
     words = re.findall(r"\b[\w'-]+\b", text)
     lines = [line.strip() for line in text.splitlines() if line.strip()]
     first_lines = " ".join(lines[:5]).lower()
+    first_two_lines = " ".join(lines[:2]).lower()
     lower = text.lower()
 
     score = 45
@@ -235,6 +256,8 @@ def audit(text: str) -> dict[str, object]:
     absolute_algo_count = count_any(text, ABSOLUTE_ALGO_TERMS)
     saturated_meta_count = count_any(text, SATURATED_META_TERMS)
     insult_count = count_any(text, INSULT_TERMS)
+    category_hook_count = count_any(first_two_lines, CATEGORY_HOOK_TERMS)
+    broken_belief_count = count_any(first_two_lines, BROKEN_BELIEF_TERMS)
 
     if high_authority_count:
         routing_multiplier += 0.45
@@ -281,6 +304,15 @@ def audit(text: str) -> dict[str, object]:
         trust_penalty += 6
         score -= 4
         improvements.append("Remove audience-insult closer; it can raise negative feedback without adding useful controversy.")
+
+    if category_hook_count and not broken_belief_count:
+        trust_penalty += 10
+        score -= 6
+        improvements.append("Hook starts with a category/list label; lead with the broken belief or status gap instead.")
+
+    if broken_belief_count:
+        routing_multiplier += 0.1
+        findings.append("Hook: broken-belief/status-gap language is present early.")
 
     if medium_authority_count and not high_authority_count and controversy_count == 0 and market_count == 0:
         trust_penalty += 15

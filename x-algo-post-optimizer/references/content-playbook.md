@@ -73,6 +73,61 @@ Weak reach usually happens when:
 - the audience has seen the format too many times
 - the post creates comments from skeptics but not enough positive satisfaction
 
+## Hook Diagnostics
+
+A strong hook does more than name the topic. It creates a reason to keep reading and a reason to share.
+
+Weak hook shapes:
+
+- Category label: "X ALGOS:"
+- Generic list promise: "what's dead and what wins"
+- Tool/topic headline: "AI clipping guide"
+- Unsupported authority gesture: "I analyzed 100+ creators" without showing the analysis
+
+Stronger hook shapes:
+
+- Broken belief: "Posting more is not the growth lever anymore."
+- Status gap: "The creators winning right now are not posting more. They are posting proof."
+- Pain-first: "The advice that worked 6 months ago is killing new creators now."
+- Mechanism-first: "Proof posts are beating advice posts because they give people a reason to repost."
+- Source-first only when the source is instantly trusted: "Anthropic's applied AI team just showed..."
+
+Hook rule:
+
+- Do not hook with the category when you can hook with the broken belief.
+- Do not promise "algorithm" unless you have proof.
+- Make the first 2 lines create a human action motive: agreement, disagreement, curiosity, fear of missing the shift, or desire to save the mechanism.
+
+Examples:
+
+Weak:
+
+```text
+X ALGOS: I analyzed 100+ creators this week. what's dead and what wins:
+```
+
+Better:
+
+```text
+Posting more is not the growth lever anymore.
+
+I tracked 100+ X creators this week.
+The accounts growing fastest were not posting more.
+They were posting proof.
+```
+
+Best when proof exists:
+
+```text
+I tracked 100+ X creators this week.
+
+The biggest surprise:
+the "post 5x/day" accounts were losing reach,
+while proof posts with screenshots kept breaking out.
+
+Here is the pattern table.
+```
+
 ## Enhancement Function Map
 
 Use these editing functions as a repeatable workflow.
@@ -90,6 +145,41 @@ Edits:
 Algorithm link:
 
 - Better routing supports positive predicted actions from the right audience and reduces `not_interested_score`.
+
+### improve_hook(content)
+
+Goal: turn a topic label into a shareable belief conflict.
+
+Edits:
+
+- Identify the old belief the reader has.
+- State the new belief in one sharp sentence.
+- Add proof/context in the next 1-2 lines.
+- Make the hook imply one clear human action: agree, argue, save, click, or repost.
+
+Bad:
+
+```text
+X ALGOS: what's dead and what wins
+```
+
+Good:
+
+```text
+The advice that worked 6 months ago is killing your reach now.
+```
+
+Better:
+
+```text
+Posting more is not the growth lever anymore.
+
+Proof is.
+```
+
+Algorithm link:
+
+- Better hooks improve early dwell and reduce `not_dwelled_score`; shareable belief conflicts can support reply, repost, and quote behavior.
 
 ### increase_dwell(content)
 
